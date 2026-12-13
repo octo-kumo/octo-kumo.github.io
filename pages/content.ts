@@ -9,15 +9,19 @@ import type { PageData } from '../framework/types';
 const tpl = pug.compileFile('templates/content.pug');
 
 // Annotate each tree node with the number of writeups (content docs) in its
-// subtree, so category/event nodes can show "· N writeups".
+// subtree (the writeup-count pill), and the points of the writeups in it
+// (leaf writeups only — an event's own `points` is the team total).
 function annotateContentCounts(nodes: any[]): void {
     for (const n of nodes) {
         let count = n.hasContent ? 1 : 0;
+        let myPoints = n.hasContent && !n.children?.length ? n.points || 0 : 0;
         if (n.children?.length) {
             annotateContentCounts(n.children);
             count += n.children.reduce((s: number, c: any) => s + (c._contentCount || 0), 0);
+            myPoints += n.children.reduce((s: number, c: any) => s + (c._myPoints || 0), 0);
         }
         n._contentCount = count;
+        n._myPoints = myPoints;
     }
 }
 

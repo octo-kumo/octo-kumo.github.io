@@ -1,3 +1,20 @@
+//- Inline stroke icons (currentColor) for the tree pills
+mixin ico(name)
+  svg.ico(viewBox="0 0 24 24", aria-hidden="true")
+    case name
+      when "rank"
+        path(d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8")
+      when "team"
+        path(d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 4.65a3.5 3.5 0 0 1 0 6.7")
+      when "pts"
+        path(d="M5 21V4M5 4c3-2 6 2 9 0s4-1 5-.5V14c-1-.5-2-1.5-5 .5s-6-2-9 0")
+      when "count"
+        path(d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6")
+
+//- 7580 → 7.6k, 13375 → 13k
+- function kfmt(n) { return n < 1000 ? String(n) : (n < 10000 ? (Math.round(n / 100) / 10) + 'k' : Math.round(n / 1000) + 'k'); }
+- function ordinal(n) { var t = n % 100; if (t >= 11 && t <= 13) return 'th'; return ['th', 'st', 'nd', 'rd'][n % 10] || 'th'; }
+
 mixin tree-node(item, depth, expandAll, currentPath, isCatalog)
   - var hasChildren = item.children && item.children.length > 0
   - var isCtfEvent = item.path.indexOf("/ctf/") === 0 && item.path.slice(5).indexOf("/") === -1
@@ -36,8 +53,34 @@ mixin tree-node(item, depth, expandAll, currentPath, isCatalog)
           span.tree-tags
             each t in tags.slice(0, 3)
               span.tree-tag= "#" + t
-      if hasChildren && item._contentCount > 0
-        span.tree-count= item._contentCount + (item._contentCount === 1 ? " writeup" : " writeups")
+      if hasChildren && (item._contentCount > 0 || (isCtfEvent && (item.rank || item.team || item.points)))
+        - var nWu = item._contentCount || 0
+        - var share = isCtfEvent && item.points > 0 && item._myPoints > 0 ? (item._myPoints / item.points) * 100 : null
+        span.tree-pills
+          if isCtfEvent && item.rank
+            - var tier = item.rank <= 3 ? "r" + item.rank : "rn"
+            span.tp.tp-rank(class="tp-" + tier, title="Ranked " + item.rank + ordinal(item.rank))
+              +ico("rank")
+              span.tp-v
+                = item.rank
+                span.tp-ord= ordinal(item.rank)
+          if isCtfEvent && item.team
+            span.tp.tp-team(title="Played with " + item.team)
+              +ico("team")
+              span.tp-v= item.team
+          if isCtfEvent && item.points
+            span.tp.tp-pts(title=item.points.toLocaleString("en-US") + " team points")
+              +ico("pts")
+              span.tp-v= kfmt(item.points)
+          if share != null
+            - var pct = Math.min(100, Math.round(share))
+            span.tp.tp-share(style="--pct:" + pct, title="My writeups: " + item._myPoints.toLocaleString("en-US") + " pts (" + (share < 1 ? "<1" : pct) + "% of team)")
+              span.tp-pie(aria-hidden="true")
+              span.tp-v= (share < 1 ? "<1" : pct) + "%"
+          if nWu > 0
+            span.tp.tp-count(title=nWu + (nWu === 1 ? " writeup" : " writeups"))
+              +ico("count")
+              span.tp-v= nWu
       if item.description && !snippet
         span.tree-desc= item.description
       span.tree-date= dateStr
