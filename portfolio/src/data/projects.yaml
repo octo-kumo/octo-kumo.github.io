@@ -5,7 +5,7 @@
 #   home: false   — listed in the portfolio, but kept off the homepage project carousel
 - name: BDC
   hidden: true # 3D logo planet only — not shown in the skills gallery
-  year: '2026-now'
+  year: '2026'
   langs: []
   keys: []
   desc: Working at the Business Development Bank of Canada (BDC).
@@ -113,6 +113,49 @@
       browser. Supports partial reads, manual correction, every scoring switch (riichi, ippatsu, dora, honba, ...) and three-player sanma.
   image: https://raw.githubusercontent.com/octo-kumo-bot/portfolio-assets/master/mahjong-ai.webp
   link: https://maj.yun.ng/
+- name: ring→zero
+  llm: true
+  year: '2026'
+  month: 11
+  langs:
+      - typescript
+  keys:
+      - x86-64
+      - assembly
+      - cpu emulator
+      - assembler
+      - fuzzing
+      - education
+  desc: >-
+      An in-browser laboratory for learning x86-64 by writing real NASM-syntax assembly. A from-scratch assembler (checked byte-for-byte against NASM on ~1,700 instruction forms) feeds a simulated CPU
+      that executes bytes, not source: exact flag semantics, syscalls, ring 0 with interrupts and page faults, an SSE subset, and multi-core x86-TSO store buffers for concurrency lessons. Step back and
+      forth through every register, flag and memory byte, trace a value back to its causes, and inspect each instruction's encoding.
+
+      An adversary fuzzes your code with edge-case inputs (and thread schedules), then shrinks any failure to a minimal replayable counterexample. 108 lessons from a single bit to page tables and memory
+      ordering.
+  image: https://raw.githubusercontent.com/octo-kumo-bot/portfolio-assets/master/learn-x86.webp
+  link: https://yun.ng/learn-x86/
+- name: happens→before
+  llm: true
+  year: '2026'
+  month: 10
+  langs:
+      - typescript
+  keys:
+      - distributed systems
+      - simulation
+      - fuzzing
+      - raft
+      - paxos
+      - education
+  desc: >-
+      An in-browser laboratory for distributed systems. You write the code for each node; a deterministic discrete-event simulator drops it into a hostile universe of lossy networks, crashes,
+      partitions, process pauses and drifting clocks. Scrub a space-time diagram that lights up any event's causal past, or crash a node and re-run history from that point.
+
+      An adversary runs your code across dozens of universes and delta-debugs any failure down to the few faults that matter. 33 lessons, from RPC and causal broadcast to Chord, Raft, Paxos, 2PC,
+      Byzantine generals and CRDTs.
+  image: https://raw.githubusercontent.com/octo-kumo-bot/portfolio-assets/master/distributed.webp
+  link: https://yun.ng/distributed/
 - name: mc-agent
   llm: true
   year: '2026'
