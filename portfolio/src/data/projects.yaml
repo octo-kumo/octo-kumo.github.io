@@ -9,6 +9,259 @@
   langs: []
   keys: []
   desc: Working at the Business Development Bank of Canada (BDC).
+- name: qnotes
+  llm: true
+  year: 2026-now
+  month: 11
+  langs:
+      - rust
+      - typescript
+      - swift
+      - kotlin
+  keys:
+      - e2ee
+      - local-first
+      - p2p
+      - cryptography
+      - sync
+      - gpui
+      - wasm
+      - ios
+      - android
+  desc: >-
+      Local-first, end-to-end encrypted Markdown notes that sync directly between your own devices, even without a server. One shared Rust core (data, crypto, sync, networking) powers a native GPUI
+      desktop app, a browser/WASM client, a SwiftUI iOS app and a Jetpack Compose Android app. Devices pair with a QR code + short confirmation code; optional backup and relay servers only ever see
+      ciphertext.
+
+      Live-preview editor with tables, KaTeX, wiki links, Vim keys, attachments, history and explicit conflict resolution. 680+ commits and regular releases.
+  github: org-qnotes/qnotes
+  link: https://qnotes-7as.pages.dev/
+  image: https://raw.githubusercontent.com/octo-kumo-bot/portfolio-assets/master/qnotes.webp
+- name: Bwrap Studio
+  llm: true
+  year: '2026'
+  month: 11
+  langs:
+      - rust
+  keys:
+      - linux
+      - sandbox
+      - security
+      - bubblewrap
+      - landlock
+      - seccomp
+      - gpui
+      - desktop app
+  desc: >-
+      A rootless Linux application sandbox and permission manager with a native desktop UI, a Rust reimplementation and security-focused modernization of Bubblejail. Manage the permissions of
+      already-installed apps through reusable profiles with inheritance, private per-app homes and one unified filesystem permission editor. Defense in depth with Bubblewrap namespaces, Landlock, a
+      seccomp baseline and a filtered D-Bus proxy; network can be off, isolated (pasta) or host.
+  image: https://raw.githubusercontent.com/octo-kumo-bot/portfolio-assets/master/bwrap-studio.webp
+- name: WISHBONE
+  llm: true
+  year: '2026'
+  month: 11
+  langs:
+      - javascript
+      - html
+  keys:
+      - game
+      - roguelike
+      - three.js
+      - voxel
+  desc: >-
+      A web-based, linear action roguelike RPG. A magical girl walks the length of an endless dinner table; at the end of every course sits a witch who has rewritten one rule of combat. 2D chibi sprites on
+      a voxel 3D stage, eight courses and bosses, build families, parry/dodge combat, gamepad support, and bot-driven balance and softlock sweeps. No build step, runs offline.
+  image: https://raw.githubusercontent.com/octo-kumo-bot/portfolio-assets/master/wishbone.webp
+  link: https://wishbone.yun.ng/
+- name: Robo Gym
+  llm: true
+  year: '2026'
+  month: 11
+  langs:
+      - typescript
+  keys:
+      - game
+      - simulation
+      - robotics
+      - physics
+      - rapier
+      - three.js
+      - education
+  desc: >-
+      A robot-building simulation game in the browser. Nine lab assignments from an imaginary intro robotics course: build a robot from parts in a 3D editor, program it in JavaScript, rehearse in the
+      simulator, then hand it in to be graded on trials designed to catch robots that only work when everything goes right.
+
+      Also includes Robo Arena League, a robot combat tournament (weapon motors, flippers, armour, part damage, pits) for robots built by AI agents or people.
+  image: https://raw.githubusercontent.com/octo-kumo-bot/portfolio-assets/master/robo-gym.webp
+  link: https://robot.yun.ng/
+- name: mahjong-ai
+  llm: true
+  year: '2026'
+  month: 11
+  langs:
+      - typescript
+  keys:
+      - ai
+      - computer vision
+      - yolo
+      - onnx
+      - react
+      - mahjong
+  desc: >-
+      Point your phone at a winning riichi mahjong hand and get the score, yaku, fu and who pays what. Tile detection (YOLOv8n via onnxruntime-web), hand reading and scoring all run offline in the
+      browser. Supports partial reads, manual correction, every scoring switch (riichi, ippatsu, dora, honba, ...) and three-player sanma.
+  image: https://raw.githubusercontent.com/octo-kumo-bot/portfolio-assets/master/mahjong-ai.webp
+  link: https://maj.yun.ng/
+- name: mc-agent
+  llm: true
+  year: '2026'
+  month: 10
+  langs:
+      - rust
+      - python
+      - typescript
+  keys:
+      - minecraft
+      - ai
+      - agent
+      - bot
+      - simulation
+  desc: >-
+      A fast, deterministic, headless Minecraft Java Edition simulation and evaluation framework for building autonomous zero-death bots. A native Rust client drives a real dedicated server with ordinary
+      player packets, and a staged policy plays a fresh Hard world from spawn: wood, tools, iron, portals, Nether and End transfers, on a turbo clock running thousands of game ticks per second. A
+      milestone only counts when it is observed in authoritative server state. ~1000 commits.
+- name: fileshare
+  llm: true
+  year: '2026'
+  month: 10
+  langs:
+      - rust
+      - javascript
+  keys:
+      - webrtc
+      - e2ee
+      - p2p
+      - cryptography
+      - axum
+      - websocket
+  desc: >-
+      Send text or files between two temporary browser sessions. No accounts, no database, no stored payloads. WebRTC peer-to-peer with TURN and WebSocket fallbacks, X25519 + HKDF keys, a ZRTP-style
+      commitment and a short authentication string so a key-swapping server gets caught. The Rust/Axum rendezvous server only relays opaque encrypted blobs, and files stream straight to disk so memory
+      stays bounded at any size.
+  link: https://share.yun.ng/
+- name: Yun's CTF
+  llm: true
+  year: '2026'
+  month: 10
+  langs:
+      - rust
+      - typescript
+  keys:
+      - cybersecurity
+      - axum
+      - sqlite
+      - preact
+      - webgl
+      - docker
+  desc: >-
+      My own self-hosted CTF platform, with a player UI modelled on Mindustry's planet screen: every hex sector on a WebGL planet is a challenge. Rust (axum + SQLite) backend and a Preact frontend
+      sharing one set of request/response types. Covers most of what people use CTFd for (teams, dynamic scoring, per-team HMAC flags, hints, waves, prerequisites) plus per-team challenge instances in
+      network-isolated containers. Hosts my challenges at ctf.yun.ng.
+  link: https://ctf.yun.ng/
+  image: https://raw.githubusercontent.com/octo-kumo-bot/portfolio-assets/master/ctf-platform.webp
+- name: CTF Challenges
+  home: false
+  year: 2025-2026
+  langs:
+      - python
+      - c
+      - typescript
+  keys:
+      - cybersecurity
+      - pwn
+      - cryptography
+      - web exploitation
+      - forensics
+  desc: 50+ CTF challenges I've authored (pwn, crypto, web, rev, forensics, misc, OSINT), playable on my CTF platform.
+  link: https://ctf.yun.ng/
+- name: barricade
+  llm: true
+  home: false
+  year: '2026'
+  month: 10
+  langs:
+      - y
+  keys:
+      - game
+      - ai
+      - solver
+      - procedural generation
+  desc: >-
+      A deterministic, tick-based block-pushing game: trap the chasing enemies by cutting every path between you and them. The interesting part is the research around it: an optimal player AI, an
+      objective difficulty measure, a validity checker, and two level generators that can hit a target difficulty (a closed-loop constructive controller vs a guided-search hill climber), compared
+      experimentally. Written in Y and compiled by ycc.
+- name: Bad Apple in 18 KB
+  year: '2026'
+  month: 10
+  langs:
+      - y
+  keys:
+      - bad apple
+      - compression
+      - terminal
+  desc: >-
+      Bad Apple played in the terminal with ANSI blocks from a single self-contained static executable compiled with ycc, down to 18,726 bytes for the whole thing: video data, decoder and player. The
+      repo holds the earlier 23,178-byte version; the smallest one lives in ycc's examples.
+  github: octo-kumo/badapple-23178
+- name: pfs
+  llm: true
+  home: false
+  year: '2026'
+  month: 10
+  langs:
+      - rust
+  keys:
+      - cryptography
+      - erasure coding
+      - sync
+      - storage
+      - distributed systems
+  desc: >-
+      An encrypted, erasure-coded, oplog-centric folder sync engine. Files go through content-defined chunking, zstd, XChaCha20-Poly1305 and Reed-Solomon shards spread over dumb object-store
+      connectors, with an append-only encrypted oplog as the replication log. Two-way multi-device sync, conflict handling, snapshots and recovery, plus a multi-device fault-injection simulator.
+- name: imgmux
+  home: false
+  year: '2026'
+  month: 9
+  langs:
+      - rust
+  keys:
+      - file format
+      - image
+      - cli
+  desc: >-
+      Stores several images (PNG, JPEG, GIF, WebP) plus metadata in one file that is still a valid image. Decoders ignore bytes past the end of an image, so the current one sits at offset 0 and the rest
+      live after it. Switch, cycle, add, delete or explode them with the CLI.
+  github: octo-kumo/imgmux
+- name: utilbox
+  llm: true
+  year: '2026'
+  month: 7
+  langs:
+      - typescript
+      - html
+  keys:
+      - bun
+      - docker
+      - wasm
+      - tools
+  desc: >-
+      A Bun framework for self-contained, single-file utility tools, auto-discovered from their meta tags and served as a pure static container. Home of the K-map solver, triangulator and finance tools,
+      plus newer ones: a live circuit simulator, QR code repair (bit-level Reed-Solomon solving), photo-to-depth-parallax (Depth Anything V2 in WASM), a handwritten hanzi CNN, a relativistic renderer,
+      and a Y playground running the self-hosted compiler in the browser.
+  link: https://utilbox.yun.ng/
+  image: https://raw.githubusercontent.com/octo-kumo-bot/portfolio-assets/master/utilbox.webp
 - name: ycc
   llm: true
   year: '2026'
@@ -22,10 +275,11 @@
       - wasm
       - asm
   github: octo-kumo/ycc
+  image: https://raw.githubusercontent.com/octo-kumo-bot/portfolio-assets/master/ycc-playground.webp
+  link: https://utilbox.yun.ng/tools/yplayground/
   desc: >-
-      A self-hosting compiler for Y, a small, statically checked systems language.
-      Compiles to native x86/aarch64/wasm, supports windows, osdev etc.
-      Continuation of the previous 'compiler' project.
+      A self-hosting compiler for Y, a small, statically checked systems language. It has its own assembler and ELF/PE writers (no cc, as or ld at run time) and targets Linux x86-64/AArch64, Windows,
+      WebAssembly and freestanding kernels, including Y-OS, a small Unix-like OS written in Y. Continuation of the previous 'compiler' project.
 - name: judgement
   llm: true
   year: '2026'
@@ -211,7 +465,8 @@
   image: https://github.com/octo-kumo/deployflow/raw/master/img/img2.png
   github: octo-kumo/deployflow
 - name: 云酱 (discord bot)
-  year: '2025'
+  llm: true
+  year: 2025-now
   month: 2
   langs:
       - typescript
@@ -219,9 +474,11 @@
       - shell
       - digital ocean
   desc: >-
-      A discord bot that supports: drawing stat charts of your chat history (discord-chat-chart), playing the game 24, stock market simulator (you can trade any stock with it, uses real market info),
-      loto, music playing, chat experience, loto etc. It also performs automated 5s interval bitcoin trading (simulated based on real prices). It also responds to mentions and replies with AI agent
-      response, and can draw AI drawings given prompt for you.
+      A discord bot that supports: drawing stat charts of your chat history (discord-chat-chart), XP and levels, games like 24, wordle and loto, a stock market simulator (you can trade any stock with it,
+      uses real market info), polymarket, music playing etc. It also performs automated 5s interval bitcoin trading (simulated based on real prices). It responds to mentions with an AI agent that has
+      tools, memory and a code sandbox, does AI automod, and can draw AI images for you.
+
+      Rewritten in 2026 with crash-safety tests, CI/CD with rollback, and a small web admin.
   keys:
       - ai
       - cloud
@@ -256,6 +513,18 @@
       - bad apple
   desc: Playing "Bad Apple" on a DE1-SoC by using python to resize and delta-encode the video into 8x8 blocks, then generate Huffman if-chain C code for on-the-fly huffman decoding.
   video: vN1YDjCYprw
+- name: speed-test-wasm-ws-rs
+  home: false
+  year: '2025'
+  month: 8
+  langs:
+      - rust
+  keys:
+      - wasm
+      - protobuf
+      - websocket
+  desc: A tech demo for upload speed testing using Rust, WebAssembly, ProtoBuf and WebSockets.
+  github: octo-kumo/speed-test-wasm-ws-rs
 - name: space-rs
   year: '2025'
   month: 4
